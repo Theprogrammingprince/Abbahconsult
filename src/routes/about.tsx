@@ -83,7 +83,7 @@ function AboutPage() {
                     <img
                       src={m.image}
                       alt={m.name}
-                      className="team-photo w-full h-full object-cover object-top"
+                      className={`team-photo w-full h-full object-cover object-top ${m.photoClass ?? ""}`}
                     />
                   </div>
                 ) : (
@@ -195,6 +195,7 @@ const team = [
     name: "Valiant Obaloluwa",
     initials: "VO",
     image: "/team/valiant.jpg",
+    photoClass: "team-photo-valiant",
     role: "Co-Founder · UI/UX Designer",
     value: "Turns complex information into experiences clients can actually use.",
     expertise: ["UI/UX designer", "Design thinking", "Product strategy"],
@@ -207,6 +208,7 @@ const team = [
   {
     name: "Ubong-Abasi Inyang",
     initials: "UI",
+    image: "/team/ubong.jpg",
     role: "Co-Founder · Aeronautic Engineer",
     value: "Engineers reliable systems out of messy operational realities.",
     expertise: ["Aeronautic engineer", "Systems thinking", "Operational analysis"],

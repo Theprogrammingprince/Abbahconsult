@@ -43,8 +43,8 @@ const documents = [
   },
   {
     title: "Abbah Consulting PMS Price Report",
-    href: "/portfolio/documents/abbah-consulting-pms-carousel-1-nn.pdf",
-    thumbnail: "/portfolio/thumbnails/abbah-consulting-pms-carousel-1-nn.jpg",
+    href: "/portfolio/documents/abbah-consulting-pms-price-report.pdf",
+    thumbnail: "/portfolio/thumbnails/abbah-consulting-pms-price-report.jpg",
   },
   {
     title: "The Cost of Digital Trust",

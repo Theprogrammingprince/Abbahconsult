@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Abbah Consulting" },
+      { title: "Services | Abbah Consulting" },
       {
         name: "description",
         content:
           "Strategy, market intelligence, operations design, and product strategy services for Nigerian MSMEs and startups.",
       },
-      { property: "og:title", content: "Services — Abbah Consulting" },
+      { property: "og:title", content: "Services | Abbah Consulting" },
       {
         property: "og:description",
         content: "Four service lines built around the decisions that actually move a business forward.",
@@ -33,7 +33,7 @@ function ServicesPage() {
             Four service lines. One operating belief: clarity beats complexity.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            Every engagement is shaped to your business — but it usually starts in one of these four places.
+            Every engagement is shaped to your business, but it usually starts in one of these four places.
           </p>
         </div>
       </section>
@@ -104,7 +104,7 @@ const services = [
   {
     icon: Compass,
     title: "Strategy & growth roadmaps",
-    lede: "You know where you want to go. We build the roadmap to get there — sequenced, costed, and accountable.",
+    lede: "You know where you want to go. We build the roadmap to get there: sequenced, costed, and accountable.",
     deliverables: [
       "Diagnostic of where the business is today versus where it needs to be in 12–36 months.",
       "Prioritised growth roadmap with milestones, owners, and decision gates.",

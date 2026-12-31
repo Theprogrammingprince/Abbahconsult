@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
-      { title: "Profile — Abbah Consulting" },
+      { title: "Profile | Abbah Consulting" },
       {
         name: "description",
         content:
           "Explore selected research publications from Abbah Consulting's corporate profile.",
       },
-      { property: "og:title", content: "Profile — Abbah Consulting" },
+      { property: "og:title", content: "Profile | Abbah Consulting" },
       {
         property: "og:description",
         content: "Selected research publications across fintech, technology, markets, and energy.",

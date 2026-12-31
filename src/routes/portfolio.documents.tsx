@@ -9,13 +9,13 @@ import publicationIndex from "@/data/publication-index.json";
 export const Route = createFileRoute("/portfolio/documents")({
   head: () => ({
     meta: [
-      { title: "Document Portfolio — Abbah Consulting" },
+      { title: "Document Portfolio | Abbah Consulting" },
       {
         name: "description",
         content:
           "A selection of strategy reports, decks, and case write-ups produced by Abbah Consulting.",
       },
-      { property: "og:title", content: "Document Portfolio — Abbah Consulting" },
+      { property: "og:title", content: "Document Portfolio | Abbah Consulting" },
       {
         property: "og:description",
         content: "Strategy reports, decks, and case write-ups from our engagements.",
@@ -42,7 +42,7 @@ const documents = [
     thumbnail: "/portfolio/thumbnails/project-gazelle-analysis-nn.jpg",
   },
   {
-    title: "PMS Prices in Nigeria: From Subsidy Shock to Market-Reflective Volatility",
+    title: "Abbah Consulting PMS Price Report",
     href: "/portfolio/documents/abbah-consulting-pms-carousel-1-nn.pdf",
     thumbnail: "/portfolio/thumbnails/abbah-consulting-pms-carousel-1-nn.jpg",
   },
@@ -493,7 +493,7 @@ function DocumentPortfolio() {
               <div key={entry.title} className="grid grid-cols-[minmax(220px,2fr)_160px_90px_minmax(220px,2fr)_180px] items-center gap-4 border-b border-border/40 px-5 py-5 last:border-b-0">
                 <div className="font-display text-base">{entry.title}</div>
                 <div className="text-sm text-muted-foreground">{entry.topic}</div>
-                <div className="text-sm text-muted-foreground">{entry.year ?? "—"}</div>
+                <div className="text-sm text-muted-foreground">{entry.year ?? "-"}</div>
                 <div className="text-sm text-muted-foreground">{entry.summary}</div>
                 <div>
                   {entry.file ? (
@@ -527,7 +527,7 @@ function DocumentPortfolio() {
                 <h3 className="font-display text-lg">{entry.title}</h3>
                 <dl className="mt-4 grid grid-cols-[70px_1fr] gap-x-3 gap-y-2 text-sm">
                   <dt className="text-muted-foreground">Topic</dt><dd>{entry.topic}</dd>
-                  <dt className="text-muted-foreground">Year</dt><dd>{entry.year ?? "—"}</dd>
+                  <dt className="text-muted-foreground">Year</dt><dd>{entry.year ?? "-"}</dd>
                   <dt className="text-muted-foreground">Summary</dt><dd className="text-muted-foreground">{entry.summary}</dd>
                 </dl>
                 {entry.file ? (

@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/portfolio/images")({
   head: () => ({
     meta: [
-      { title: "Image Portfolio — Abbah Consulting" },
+      { title: "Image Portfolio | Abbah Consulting" },
       {
         name: "description",
         content:
           "Visual work, design samples, and selected imagery from Abbah Consulting engagements.",
       },
-      { property: "og:title", content: "Image Portfolio — Abbah Consulting" },
+      { property: "og:title", content: "Image Portfolio | Abbah Consulting" },
       {
         property: "og:description",
         content: "Visual work and design samples from Abbah Consulting.",
@@ -71,7 +71,7 @@ function ImagePortfolio() {
           Visual work and design samples.
         </h1>
         <p className="mt-5 text-muted-foreground max-w-2xl text-lg">
-          Selected visuals from our work — diagrams, dashboards, and design systems built to make
+          Selected visuals from our work: diagrams, dashboards, and design systems built to make
           complex information legible.
         </p>
 

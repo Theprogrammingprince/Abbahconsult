@@ -33,14 +33,14 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Abbah Consulting — Strategy & Growth for Nigerian MSMEs" },
+      { title: "Abbah Consulting | Strategy & Growth for Nigerian MSMEs" },
       {
         name: "description",
         content:
           "Abbah Consulting is a strategy and intelligence firm helping Nigerian MSMEs and startups turn ambition into measurable growth.",
       },
       { name: "author", content: "Abbah Consulting" },
-      { property: "og:title", content: "Abbah Consulting — Strategy & Growth for Nigerian MSMEs" },
+      { property: "og:title", content: "Abbah Consulting | Strategy & Growth for Nigerian MSMEs" },
       {
         property: "og:description",
         content: "Bold, intelligence-driven advisory for Nigerian founders and operators.",

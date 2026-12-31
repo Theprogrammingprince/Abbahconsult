@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Abbah Consulting" },
+      { title: "About | Abbah Consulting" },
       {
         name: "description",
         content:
-          "Founded August 2025. Meet the team behind Abbah Consulting — economics, UX, and systems engineering working as one strategic brain.",
+          "Founded August 2025. Meet the team behind Abbah Consulting: economics, UX, and systems engineering working as one strategic brain.",
       },
       { property: "og:title", content: "About Abbah Consulting" },
       {
@@ -36,7 +36,7 @@ function AboutPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
             Founded in August 2025, Abbah Consulting exists because Nigerian founders deserve advisory partners
-            who actually understand their world — not slide-deck tourists.
+            who actually understand their world, not slide-deck tourists.
           </p>
         </div>
       </section>
@@ -142,7 +142,7 @@ function AboutPage() {
                 Want to put us to work on your problem?
               </h3>
               <p className="mt-3 text-muted-foreground max-w-xl">
-                Tell us what you're trying to do — and what's getting in the way.
+                Tell us what you're trying to do and what's getting in the way.
               </p>
             </div>
             <Button asChild size="lg" className="bg-gold-gradient text-primary-foreground shadow-gold hover:opacity-90">
@@ -176,7 +176,7 @@ const team = [
     value: "Turns complex information into experiences clients can actually use.",
     bio: [
       "A UI/UX designer specialising in clear, intuitive, and intelligence-driven digital interfaces.",
-      "He focuses on how users interact with data, systems, and platforms — ensuring complex information is translated into accessible, usable, decision-oriented experiences.",
+      "He focuses on how users interact with data, systems, and platforms, ensuring complex information is translated into accessible, usable, decision-oriented experiences.",
       "His approach combines design thinking, usability, and product strategy to support clarity, adoption, and impact.",
     ],
   },

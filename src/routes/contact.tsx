@@ -16,7 +16,7 @@ export const Route = createFileRoute("/contact")({
   }),
   head: () => ({
     meta: [
-      { title: "Contact — Abbah Consulting" },
+      { title: "Contact | Abbah Consulting" },
       {
         name: "description",
         content:
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact Abbah Consulting" },
       {
         property: "og:description",
-        content: "Send us a project brief — name, email, and a description of the work.",
+        content: "Send us a project brief: name, email, and a description of the work.",
       },
     ],
   }),
@@ -55,7 +55,7 @@ const schema = z.object({
   description: z
     .string()
     .trim()
-    .min(20, { message: "Tell us a little more — at least a couple of sentences." })
+    .min(20, { message: "Tell us a little more: at least a couple of sentences." })
     .max(8000, { message: "Description is too long." })
     .refine((val) => countWords(val) <= MAX_WORDS, {
       message: `Please keep the description to ${MAX_WORDS} words or fewer.`,
@@ -147,7 +147,7 @@ function ContactPage() {
             Tell us about the work.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            The clearer the brief, the sharper our first response. Up to 1,000 words —
+            The clearer the brief, the sharper our first response. Up to 1,000 words,
             give us context, constraints, and the outcome you're chasing.
           </p>
         </div>
@@ -256,7 +256,7 @@ function ContactPage() {
               <ol className="space-y-4 text-sm text-muted-foreground">
                 <li className="flex gap-3">
                   <span className="font-mono text-gold">01</span>
-                  <span>We read your brief properly — usually same business day.</span>
+                  <span>We read your brief properly, usually same business day.</span>
                 </li>
                 <li className="flex gap-3">
                   <span className="font-mono text-gold">02</span>
@@ -274,7 +274,7 @@ function ContactPage() {
               <div className="space-y-3 text-sm">
                 <div className="flex items-start gap-3 text-muted-foreground">
                   <Mail className="h-4 w-4 mt-0.5 text-teal" />
-                  <span>Email coming soon — please use the form for now.</span>
+                  <span>Email coming soon. Please use the form for now.</span>
                 </div>
                 <div className="flex items-start gap-3 text-muted-foreground">
                   <MapPin className="h-4 w-4 mt-0.5 text-teal" />

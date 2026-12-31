@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Abbah Consulting — Your business has potential. We build the proof." },
+      { title: "Abbah Consulting | Your business has potential. We build the proof." },
       {
         name: "description",
         content:
           "Strategy, intelligence, and systems thinking for Nigerian MSMEs and startups. Book a consultation with Abbah Consulting.",
       },
-      { property: "og:title", content: "Abbah Consulting — Strategy for Nigerian MSMEs" },
+      { property: "og:title", content: "Abbah Consulting | Strategy for Nigerian MSMEs" },
       {
         property: "og:description",
         content:
@@ -69,7 +69,7 @@ function HomePage() {
               </div>
             </motion.div>
 
-            {/* hero artwork — fills its column */}
+            {/* hero artwork - fills its column */}
             <motion.div
               initial={{ opacity: 0, scale: 0.92, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -86,7 +86,7 @@ function HomePage() {
               />
               <motion.img
                 src={heroArt}
-                alt="Strategy and growth illustration — interlocking pieces forming an upward arrow with a rising bar chart"
+                alt="Strategy and growth illustration: interlocking pieces forming an upward arrow with a rising bar chart"
                 className="w-full max-w-[520px] lg:max-w-none h-auto lg:h-[640px] xl:h-[720px] object-contain drop-shadow-[0_40px_80px_rgba(0,0,0,0.55)]"
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -96,7 +96,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* WHO WE ARE — 30 second version */}
+      {/* WHO WE ARE - 30 second version */}
       <section className="mx-auto max-w-7xl px-6 lg:px-10 py-24">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4">
@@ -104,7 +104,7 @@ function HomePage() {
           </div>
           <div className="lg:col-span-8 space-y-6 text-lg text-muted-foreground text-pretty">
             <p>
-              We are a strategy advisory firm built for the way Nigerian businesses actually grow —
+              We are a strategy advisory firm built for the way Nigerian businesses actually grow,
               constrained, ambitious, and operating on imperfect information.
             </p>
             <p>
@@ -162,7 +162,7 @@ function HomePage() {
             </h2>
             <p className="mt-6 text-muted-foreground text-pretty">
               Most consulting firms send one kind of brain at your problem. We send three.
-              A data analyst, a UX strategist, and a systems engineer — sitting around the same problem,
+              A data analyst, a UX strategist, and a systems engineer, sitting around the same problem,
               from the first meeting.
             </p>
             <p className="mt-4 text-muted-foreground text-pretty">
@@ -252,7 +252,7 @@ const services = [
   {
     icon: Compass,
     title: "Strategy & growth roadmaps",
-    body: "You know where you want to go. We build the roadmap to get there — with milestones, not slogans.",
+    body: "You know where you want to go. We build the roadmap to get there, with milestones, not slogans.",
   },
   {
     icon: LineChart,
@@ -274,7 +274,7 @@ const services = [
 const differentiators = [
   {
     title: "Intelligence-first",
-    body: "Every recommendation is backed by data, research, and structured analysis — not opinion theatre.",
+    body: "Every recommendation is backed by data, research, and structured analysis, not opinion theatre.",
   },
   {
     title: "Strategy-oriented",

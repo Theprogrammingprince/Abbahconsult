@@ -1,123 +1,114 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/portfolio/images")({
-  head: () =>
-    buildPageHead({
-      title: "Visual Samples — Abbah Consulting",
-      description:
-        "Overview of strategy diagrams, dashboards, operating model maps, and interface design deliverables by Abbah Consulting. Previews available on request.",
-      path: "/portfolio/images",
-    }),
+  head: () => ({
+    meta: [
+      { title: "Image Portfolio — Abbah Consulting" },
+      {
+        name: "description",
+        content:
+          "Visual work, design samples, and selected imagery from Abbah Consulting engagements.",
+      },
+      { property: "og:title", content: "Image Portfolio — Abbah Consulting" },
+      {
+        property: "og:description",
+        content: "Visual work and design samples from Abbah Consulting.",
+      },
+    ],
+  }),
   component: ImagePortfolio,
 });
 
-const samples = [
+const images = [
   {
-    number: "01",
-    title: "Strategy framework",
-    tag: "Diagram",
-    format: "Executive deck · Vector schematic",
-    note: "Visualising growth bets, sequencing, and key decision gates on one page.",
+    title: "Customer Journey Map",
+    tag: "Infographic · UX",
+    src: "/portfolio/pictures/customer-journey-map.jpg",
   },
   {
-    number: "02",
-    title: "Investment dashboard",
-    tag: "Product",
-    format: "Interactive UI · Data view",
-    note: "Structuring financial and market indicators for fast operator review.",
+    title: "The Brand Engagement Funnel",
+    tag: "Infographic · Growth",
+    src: "/portfolio/pictures/brand-engagement-funnel.jpg",
   },
   {
-    number: "03",
-    title: "Operating model map",
-    tag: "Systems",
-    format: "Process blueprint",
-    note: "End-to-end flow of approvals, cash, reporting, and ownership across teams.",
+    title: "Nigeria Fintech Infrastructure & Transformation",
+    tag: "Infographic · Fintech",
+    src: "/portfolio/pictures/fintech-market-info-graphics-1.jpg",
   },
   {
-    number: "04",
-    title: "Customer journey",
-    tag: "UX research",
-    format: "Service blueprint",
-    note: "Mapping real user friction points alongside back-office dependencies.",
+    title: "Startup Growth Timeline",
+    tag: "Infographic · Strategy",
+    src: "/portfolio/pictures/start-up-growth-timeline.jpg",
   },
   {
-    number: "05",
-    title: "Brand system",
-    tag: "Identity",
-    format: "Design tokens & guide",
-    note: "Typography, colour hierarchy, and modular templates for consistent output.",
+    title: "Digital Trends in 2026",
+    tag: "Infographic · Technology",
+    src: "/portfolio/pictures/digital-trends-in-2026.jpg",
   },
   {
-    number: "06",
-    title: "Reporting suite",
-    tag: "Analytics",
-    format: "Weekly cadence views",
-    note: "Concise leadership dashboards replacing sprawling multi-sheet trackers.",
+    title: "The Market Psychology Paradox",
+    tag: "Infographic · Markets",
+    src: "/portfolio/pictures/the-market-psychology-paradox.jpg",
   },
 ];
 
 function ImagePortfolio() {
   return (
-    <>
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-10">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back to home
+    <section className="relative bg-hero">
+      <div className="absolute inset-0 grid-lines opacity-50 pointer-events-none" />
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-10 pt-20 pb-28">
+        <Button asChild variant="ghost" size="sm" className="mb-8 -ml-2 hover:bg-card/60">
+          <Link to="/">
+            <ArrowLeft className="h-4 w-4 mr-2" /> Back to home
           </Link>
+        </Button>
 
-          <p className="eyebrow mt-10 text-gold">Visual samples</p>
-          <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.4rem,5vw,4rem)] font-medium leading-[1.05] text-ink text-balance">
-            Visual work, diagrams, and system views.
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted">
-            Most client visuals contain confidential business data. Below is a catalogue of the
-            formats we produce — redacted previews are available on request.
-          </p>
-        </div>
-      </section>
+        <div className="text-xs uppercase tracking-widest text-gold">Image portfolio</div>
+        <h1 className="mt-3 font-display text-4xl lg:text-6xl text-balance max-w-3xl">
+          Visual work and design samples.
+        </h1>
+        <p className="mt-5 text-muted-foreground max-w-2xl text-lg">
+          Selected visuals from our work — diagrams, dashboards, and design systems built to make
+          complex information legible.
+        </p>
 
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-6 sm:py-20 lg:px-10">
-        <div className="grid gap-px border border-border-strong bg-border-strong sm:grid-cols-2 lg:grid-cols-3">
-          {samples.map((item) => (
-            <article key={item.number} className="flex flex-col justify-between bg-card p-7">
-              <div>
-                <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
-                  <span className="eyebrow text-teal">{item.tag}</span>
-                  <span className="font-mono-num text-xs text-gold">{item.number}</span>
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {images.map((img, i) => (
+            <motion.figure
+              key={img.src}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.06 }}
+              className="group rounded-2xl overflow-hidden border border-border/60 bg-card/40 hover:border-gold/40 transition-all"
+            >
+              <a href={img.src} target="_blank" rel="noopener noreferrer" className="block">
+                <div className="aspect-[4/3] relative overflow-hidden bg-navy-deep">
+                  <img
+                    src={img.src}
+                    alt={img.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-                <h2 className="mt-5 font-display text-2xl font-medium text-ink">{item.title}</h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{item.note}</p>
-              </div>
-              <div className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-4 text-xs">
-                <span className="text-ink-soft">{item.format}</span>
-                <span className="font-mono-num shrink-0 text-ink-muted">On request</span>
-              </div>
-            </article>
+                <figcaption className="p-5">
+                  <div className="text-[10px] uppercase tracking-widest text-teal">{img.tag}</div>
+                  <div className="mt-1 font-display text-lg">{img.title}</div>
+                </figcaption>
+              </a>
+            </motion.figure>
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col justify-between gap-6 border border-border-strong bg-surface p-7 sm:flex-row sm:items-center sm:p-9">
-          <div>
-            <p className="eyebrow text-gold">Request previews</p>
-            <p className="mt-2 max-w-xl text-base text-ink-soft">
-              Tell us which deliverable type you would like to inspect and we will share redacted
-              examples relevant to your brief.
-            </p>
-          </div>
-          <Button asChild size="lg">
-            <Link to="/contact">
-              Request visual samples <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
-            </Link>
+        <div className="mt-14">
+          <Button asChild size="lg" className="bg-gold-gradient text-primary-foreground shadow-gold hover:opacity-90 transition-all hover:-translate-y-0.5">
+            <Link to="/contact">Talk about a project</Link>
           </Button>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

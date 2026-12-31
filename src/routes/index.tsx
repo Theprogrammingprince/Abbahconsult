@@ -1,377 +1,312 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Compass, LineChart, Users, Wrench, Sparkles, BarChart3, Layers } from "lucide-react";
+import heroArt from "@/assets/about-hero.png";
 import { Button } from "@/components/ui/button";
-import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    buildPageHead({
-      title: "Abbah Consulting — Strategy & Intelligence for Nigerian MSMEs",
-      description:
-        "Strategy, market intelligence, operations design, and product strategy for Nigerian MSMEs and startups. Send a project brief to Abbah Consulting.",
-      path: "/",
-    }),
+  head: () => ({
+    meta: [
+      { title: "Abbah Consulting — Your business has potential. We build the proof." },
+      {
+        name: "description",
+        content:
+          "Strategy, intelligence, and systems thinking for Nigerian MSMEs and startups. Book a consultation with Abbah Consulting.",
+      },
+      { property: "og:title", content: "Abbah Consulting — Strategy for Nigerian MSMEs" },
+      {
+        property: "og:description",
+        content:
+          "We turn business ambition into structured, measurable growth. Multi-disciplinary advisory built for Nigerian founders.",
+      },
+    ],
+  }),
   component: HomePage,
 });
 
-const disciplines = [
-  {
-    number: "01",
-    name: "Economic & Investment Analysis",
-    focus: "Evidence",
-    summary: "Market sizing, financial modelling, and risk assessment that ground decisions in numbers.",
-  },
-  {
-    number: "02",
-    name: "UI/UX & Product Strategy",
-    focus: "Clarity",
-    summary: "Research-led information architecture and digital experiences built around real user behaviour.",
-  },
-  {
-    number: "03",
-    name: "Systems & Operations Engineering",
-    focus: "Execution",
-    summary: "Reliable workflows, operating cadences, and structures built for messy operating realities.",
-  },
-];
-
-const services = [
-  {
-    number: "01",
-    title: "Strategy & growth roadmaps",
-    summary: "Sequenced, costed plans with clear milestones, owners, and decision gates — not slogans.",
-    bestFor: "Growth planning, fundraising, repositioning",
-  },
-  {
-    number: "02",
-    title: "Market & investment intelligence",
-    summary: "Decision-grade research and financial modelling so you commit capital with conviction.",
-    bestFor: "New markets, partnerships, capital allocation",
-  },
-  {
-    number: "03",
-    title: "Operations & systems design",
-    summary: "End-to-end workflows, reporting structures, and tooling matched to the team you have.",
-    bestFor: "Scaling operations, fixing reliability",
-  },
-  {
-    number: "04",
-    title: "Product & UX strategy",
-    summary: "Turn complex offerings into clear, usable products that customers actually adopt.",
-    bestFor: "Data-heavy and transactional products",
-  },
-];
-
-const workItems = [
-  {
-    tag: "Market entry",
-    title: "Sizing a new vertical for an agritech startup",
-    summary:
-      "Quantified addressable market, identified three priority customer segments, and modelled unit economics across two pricing scenarios.",
-    outcome: "Founder secured pre-seed extension on the back of the analysis.",
-  },
-  {
-    tag: "Operations",
-    title: "Designing the back-office for a multi-branch retailer",
-    summary:
-      "Mapped end-to-end ops, redesigned reporting flows, and stood up a weekly operating cadence the leadership team still runs.",
-    outcome: "Reporting cycle cut from 9 days to 2.",
-  },
-  {
-    tag: "Product strategy",
-    title: "Re-architecting onboarding for a fintech platform",
-    summary:
-      "Combined behavioural research with a systems audit; rebuilt onboarding around three jobs the user actually showed up to do.",
-    outcome: "Activation rate improved on the first redesigned cohort.",
-  },
-];
-
-const steps = [
-  {
-    number: "01",
-    title: "Send your brief",
-    body: "Share up to 1,000 words on where the business is, where you want it to go, and what is in the way.",
-  },
-  {
-    number: "02",
-    title: "Initial review",
-    body: "We read the brief carefully — usually the same business day — and reply with clarifying questions or an initial angle.",
-  },
-  {
-    number: "03",
-    title: "Consultation & scope",
-    body: "If it is a fit, we schedule a 30-minute consultation to agree deliverables, timeline, and a clear path forward.",
-  },
-];
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } },
+};
 
 function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-20 lg:px-10 lg:pb-24 lg:pt-24">
-          <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7">
-              <p className="eyebrow text-gold">Strategy · Intelligence · Systems — Nigeria</p>
-              <h1 className="mt-5 font-display text-[clamp(2.6rem,5.6vw,4.75rem)] font-medium leading-[1.03] tracking-[-0.028em] text-ink text-balance">
-                Clear strategy for businesses operating under{" "}
-                <em className="italic text-teal">real constraints.</em>
+      <section className="relative overflow-hidden bg-hero">
+        <div className="absolute inset-0 grid-lines opacity-60 pointer-events-none" />
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-10 pt-20 pb-24 lg:pt-28 lg:pb-32">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <motion.div
+              initial="hidden"
+              animate="show"
+              variants={fadeUp}
+              className="lg:col-span-7"
+            >
+              <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/40 px-3 py-1 text-xs uppercase tracking-widest text-muted-foreground backdrop-blur">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                Strategy · Intelligence · Growth
+              </div>
+              <h1 className="mt-6 font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-balance">
+                Your business has potential.
+                <span className="block bg-gradient-to-r from-gold via-gold-soft to-teal bg-clip-text text-transparent">
+                  We build the strategy to prove it.
+                </span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted text-pretty">
-                Abbah Consulting helps Nigerian MSMEs and startups turn complex decisions into
-                researched, executable plans — combining economic analysis, UX thinking, and systems
-                engineering.
+              <p className="mt-7 max-w-2xl text-lg text-muted-foreground text-pretty">
+                Abbah Consulting is a strategy and intelligence firm for Nigerian MSMEs and startups.
+                We help founders move from ambition to evidence, with research, structure, and decisions you can defend.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Button asChild size="lg">
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Button asChild size="lg" className="bg-gold-gradient text-primary-foreground shadow-gold hover:opacity-90 transition-all hover:-translate-y-0.5">
                   <Link to="/contact">
-                    Send a brief <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+                    Book a consultation <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:text-teal hover:decoration-teal"
-                >
-                  Explore our services
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <Button asChild size="lg" variant="outline" className="border-border/70 bg-card/30 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-gold/50">
+                  <Link to="/services">See how we work</Link>
+                </Button>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Editorial index panel — replaces heavy AI 3D stock graphic */}
-            <aside
-              aria-label="Our three core disciplines"
-              className="border-t-2 border-navy bg-card p-6 sm:p-8 lg:col-span-5"
+            {/* hero artwork — fills its column */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 relative flex justify-center lg:justify-end"
             >
-              <div className="flex items-center justify-between border-b border-border pb-4">
-                <span className="eyebrow text-ink-muted">Practice model</span>
-                <span className="font-mono-num text-xs text-gold">Est. Aug 2025</span>
-              </div>
-              <ol className="divide-y divide-border">
-                {disciplines.map((d) => (
-                  <li key={d.number} className="py-4 first:pt-5 last:pb-1">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span className="font-display text-lg font-medium text-ink">{d.name}</span>
-                      <span className="font-mono-num shrink-0 text-xs text-teal">{d.number}</span>
-                    </div>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-muted">{d.summary}</p>
-                  </li>
-                ))}
-              </ol>
-            </aside>
+              <div
+                aria-hidden
+                className="absolute inset-0 -z-10 blur-3xl opacity-60 pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(closest-side, color-mix(in oklab, var(--color-gold) 35%, transparent), transparent 70%)",
+                }}
+              />
+              <motion.img
+                src={heroArt}
+                alt="Strategy and growth illustration — interlocking pieces forming an upward arrow with a rising bar chart"
+                className="w-full max-w-[520px] lg:max-w-none h-auto lg:h-[640px] xl:h-[720px] object-contain drop-shadow-[0_40px_80px_rgba(0,0,0,0.55)]"
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* THE REALITY — Asymmetric 4/8 editorial row */}
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-24">
+      {/* WHO WE ARE — 30 second version */}
+      <section className="mx-auto max-w-7xl px-6 lg:px-10 py-24">
+        <div className="grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4">
-            <p className="eyebrow text-gold">The reality</p>
-            <h2 className="mt-3 font-display text-2xl sm:text-3xl text-ink">
-              Built for how Nigerian businesses actually grow.
-            </h2>
+            <div className="text-xs uppercase tracking-widest text-gold">Who we are</div>
           </div>
-          <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-ink-soft lg:col-span-8">
+          <div className="lg:col-span-8 space-y-6 text-lg text-muted-foreground text-pretty">
             <p>
-              Most advisory frameworks assume perfect data, cheap capital, and predictable
-              infrastructure. Nigerian operators rarely get any of those.
+              We are a strategy advisory firm built for the way Nigerian businesses actually grow —
+              constrained, ambitious, and operating on imperfect information.
             </p>
             <p>
-              We combine <strong className="font-medium text-ink">economic analysis</strong>,{" "}
-              <strong className="font-medium text-ink">user-centred design thinking</strong>, and{" "}
-              <strong className="font-medium text-ink">systems engineering</strong> to turn messy
-              business problems into strategy, models, and workflows that hold up in the market you
-              actually run in.
+              We combine <span className="text-foreground">economic analysis</span>, <span className="text-foreground">user-centred design thinking</span>, and <span className="text-foreground">systems engineering</span> to turn complex business problems into clear, executable strategy.
             </p>
-            <p className="font-display text-xl italic text-teal">
-              Less talk about transformation. More structure to actually execute.
+            <p className="text-foreground">
+              Less talk about transformation. More tools to actually do it.
             </p>
           </div>
         </div>
       </section>
 
-      {/* SERVICES INDEX — hairline-ruled rows instead of identical icon cards */}
-      <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-          <div className="flex flex-col justify-between gap-6 border-b border-border-strong pb-8 sm:flex-row sm:items-end">
+      {/* WHAT WE DO */}
+      <section className="border-y border-border/60 bg-card/30">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-24">
+          <div className="flex items-end justify-between flex-wrap gap-6 mb-14">
             <div>
-              <p className="eyebrow text-gold">What we do</p>
-              <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl text-ink">
-                Four places most engagements start.
-              </h2>
+              <div className="text-xs uppercase tracking-widest text-gold">What we do</div>
+              <h2 className="mt-3 font-display text-3xl lg:text-5xl max-w-2xl">Problems we're built to solve.</h2>
             </div>
-            <Link
-              to="/services"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:text-teal hover:decoration-teal"
-            >
-              See full deliverables <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <Link to="/services" className="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-2">
+              All services <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="divide-y divide-border-strong/70">
-            {services.map((s) => (
-              <Link
-                key={s.number}
-                to="/services"
-                className="group grid gap-4 py-7 transition-colors hover:bg-card/60 sm:px-3 md:grid-cols-12 md:items-baseline md:gap-8"
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {services.map((s, i) => (
+              <motion.div
+                key={s.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: i * 0.07 }}
+                className="group rounded-2xl border border-border/60 bg-background/40 p-7 hover:border-gold/40 hover:bg-card/60 transition-all"
               >
-                <div className="flex items-baseline gap-4 md:col-span-5">
-                  <span className="font-mono-num text-xs text-gold">{s.number}</span>
-                  <h3 className="font-display text-2xl font-medium text-ink transition-colors group-hover:text-teal">
-                    {s.title}
-                  </h3>
+                <div className="h-11 w-11 rounded-xl bg-gold-gradient text-primary-foreground grid place-items-center shadow-gold">
+                  <s.icon className="h-5 w-5" />
                 </div>
-                <p className="text-sm leading-relaxed text-ink-muted md:col-span-4">{s.summary}</p>
-                <div className="flex items-center justify-between gap-4 md:col-span-3 md:justify-end">
-                  <span className="text-xs text-ink-soft">{s.bestFor}</span>
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-teal transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </div>
-              </Link>
+                <h3 className="mt-5 font-display text-xl text-balance">{s.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground text-pretty">{s.body}</p>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* THREE-DISCIPLINE CONTRAST BAND */}
-      <section className="bg-navy-deep text-paper">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="eyebrow text-gold-on-dark">Why Abbah is different</p>
-              <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl text-paper text-balance">
-                One problem. Three disciplines in the room from day one.
-              </h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-[#c3ccd9]">
-                Most firms send one kind of specialist at your problem. We put a data analyst, a UX
-                strategist, and a systems engineer around the same brief from the first meeting — so
-                recommendations survive contact with reality.
-              </p>
-              <div className="mt-7">
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-gold-on-dark underline decoration-gold-on-dark/50 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper"
-                >
-                  Meet the three founders <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+      {/* WHY ABBAH IS DIFFERENT */}
+      <section className="mx-auto max-w-7xl px-6 lg:px-10 py-28">
+        <div className="grid lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5">
+            <div className="text-xs uppercase tracking-widest text-gold">Why Abbah is different</div>
+            <h2 className="mt-3 font-display text-3xl lg:text-5xl text-balance">
+              Three disciplines.
+              <span className="block text-muted-foreground">One way of thinking.</span>
+            </h2>
+            <p className="mt-6 text-muted-foreground text-pretty">
+              Most consulting firms send one kind of brain at your problem. We send three.
+              A data analyst, a UX strategist, and a systems engineer — sitting around the same problem,
+              from the first meeting.
+            </p>
+            <p className="mt-4 text-muted-foreground text-pretty">
+              That's why our recommendations don't just sound good in a deck. They survive contact with reality.
+            </p>
+          </div>
 
-            <div className="grid gap-px bg-white/15 sm:grid-cols-3 lg:col-span-7">
-              {disciplines.map((d) => (
-                <div key={d.number} className="flex flex-col justify-between bg-navy-deep p-6 sm:p-7">
-                  <div>
-                    <span className="font-mono-num text-xs text-teal-light">
-                      {d.number} · {d.focus}
-                    </span>
-                    <h3 className="mt-4 font-display text-xl text-paper">{d.name}</h3>
-                  </div>
-                  <p className="mt-6 border-t border-white/10 pt-4 text-sm leading-relaxed text-[#c3ccd9]">
-                    {d.summary}
-                  </p>
-                </div>
-              ))}
-            </div>
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+            {differentiators.map((d, i) => (
+              <motion.div
+                key={d.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="rounded-2xl border border-border/60 bg-card/40 p-7"
+              >
+                <div className="text-xs font-mono text-gold">0{i + 1}</div>
+                <h3 className="mt-3 font-display text-xl">{d.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{d.body}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* SELECTED WORK — Editorial tabular list */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-          <div className="flex flex-col justify-between gap-6 border-b border-border-strong pb-8 sm:flex-row sm:items-end">
+      {/* PORTFOLIO HIGHLIGHTS */}
+      <section className="border-t border-border/60 bg-card/30">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-24">
+          <div className="flex items-end justify-between flex-wrap gap-6 mb-14">
             <div>
-              <p className="eyebrow text-gold">Selected work</p>
-              <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl text-ink">
-                Case highlights & published analysis.
-              </h2>
-            </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              <Link
-                to="/portfolio/documents"
-                className="font-medium text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:text-teal hover:decoration-teal"
-              >
-                Document portfolio
-              </Link>
-              <Link
-                to="/profile"
-                className="font-medium text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:text-teal hover:decoration-teal"
-              >
-                Research profile
-              </Link>
+              <div className="text-xs uppercase tracking-widest text-gold">Selected work</div>
+              <h2 className="mt-3 font-display text-3xl lg:text-5xl">A taste of the work.</h2>
             </div>
           </div>
-
-          <div className="divide-y divide-border">
-            {workItems.map((item, idx) => (
-              <article
-                key={item.title}
-                className="grid gap-5 py-8 md:grid-cols-12 md:gap-8"
+          <div className="grid md:grid-cols-3 gap-5">
+            {portfolio.map((p, i) => (
+              <motion.article
+                key={p.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="rounded-2xl border border-border/60 bg-background/40 p-7 flex flex-col"
               >
-                <div className="md:col-span-3">
-                  <span className="font-mono-num text-xs text-ink-muted">0{idx + 1}</span>
-                  <div className="eyebrow mt-1.5 text-teal">{item.tag}</div>
+                <div className="text-xs uppercase tracking-widest text-teal">{p.tag}</div>
+                <h3 className="mt-3 font-display text-xl text-balance">{p.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground flex-1 text-pretty">{p.body}</p>
+                <div className="mt-6 pt-6 border-t border-border/60 text-xs text-muted-foreground">
+                  Outcome · <span className="text-foreground">{p.outcome}</span>
                 </div>
-                <div className="md:col-span-5">
-                  <h3 className="font-display text-2xl font-medium text-ink text-balance">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{item.summary}</p>
-                </div>
-                <div className="border-l-2 border-gold pl-4 md:col-span-4 md:self-center">
-                  <div className="eyebrow text-gold">Outcome</div>
-                  <p className="mt-1.5 text-sm font-medium text-ink">{item.outcome}</p>
-                </div>
-              </article>
+              </motion.article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* PROCESS — reduces friction before clicking /contact */}
-      <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-          <p className="eyebrow text-gold">How we start</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl text-ink">
-            From messy problem to scoped plan.
-          </h2>
-          <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
-            {steps.map((step) => (
-              <li key={step.number} className="border-t-2 border-ink pt-5">
-                <span className="font-mono-num text-xs text-teal">{step.number}</span>
-                <h3 className="mt-3 font-display text-2xl font-medium text-ink">{step.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
       {/* FINAL CTA */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
-        <div className="grid gap-8 border-t-2 border-teal pt-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <p className="eyebrow text-gold">Start a conversation</p>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl text-ink text-balance">
-              Bring us the messy version of the problem.
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted">
-              Tell us where your business is now, where you want it to go, and what is in the way.
-              We will come back with a clear path through.
-            </p>
-          </div>
-          <div className="lg:col-span-4 lg:flex lg:justify-end">
-            <Button asChild size="lg">
-              <Link to="/contact">
-                Send a project brief <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
+      <section className="mx-auto max-w-7xl px-6 lg:px-10 py-28">
+        <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-card/60 p-10 lg:p-16 shadow-elevated">
+          <div className="absolute inset-0 bg-hero opacity-80 pointer-events-none" />
+          <div className="relative grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-8">
+              <h2 className="font-display text-3xl lg:text-5xl text-balance">
+                Bring us the messy version of the problem.
+              </h2>
+              <p className="mt-5 text-muted-foreground text-lg max-w-2xl">
+                Tell us where your business is now, where you want it to go, and what's in the way.
+                We'll come back with a clear path through.
+              </p>
+            </div>
+            <div className="lg:col-span-4 lg:text-right">
+              <Button asChild size="lg" className="bg-gold-gradient text-primary-foreground shadow-gold hover:opacity-90">
+                <Link to="/contact">
+                  Book a consultation <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
     </>
   );
 }
+
+const services = [
+  {
+    icon: Compass,
+    title: "Strategy & growth roadmaps",
+    body: "You know where you want to go. We build the roadmap to get there — with milestones, not slogans.",
+  },
+  {
+    icon: LineChart,
+    title: "Market & investment intelligence",
+    body: "Decision-grade research and financial analysis so you commit capital with conviction, not vibes.",
+  },
+  {
+    icon: Layers,
+    title: "Operations & systems design",
+    body: "Process, structure, and tooling that make your business run cleanly as it scales.",
+  },
+  {
+    icon: Sparkles,
+    title: "Product & UX strategy",
+    body: "Translate complex offerings into clear, usable products that customers actually adopt.",
+  },
+];
+
+const differentiators = [
+  {
+    title: "Intelligence-first",
+    body: "Every recommendation is backed by data, research, and structured analysis — not opinion theatre.",
+  },
+  {
+    title: "Strategy-oriented",
+    body: "We build pathways from where you are to where you want to be, not abstract frameworks.",
+  },
+  {
+    title: "Systems-aware",
+    body: "We design solutions that account for the messy reality of operating in your market.",
+  },
+  {
+    title: "Built for complex decisions",
+    body: "When the problem is high-stakes and ambiguous, that's exactly the brief we want.",
+  },
+];
+
+const portfolio = [
+  {
+    tag: "Market entry",
+    title: "Sizing a new vertical for an agritech startup",
+    body: "Quantified addressable market, identified three priority customer segments, and modelled unit economics across two pricing scenarios.",
+    outcome: "Founder secured pre-seed extension on the back of the analysis.",
+  },
+  {
+    tag: "Operations",
+    title: "Designing the back-office for a multi-branch retailer",
+    body: "Mapped end-to-end ops, redesigned reporting flows, and stood up a weekly operating cadence the leadership team still runs.",
+    outcome: "Reporting cycle cut from 9 days to 2.",
+  },
+  {
+    tag: "Product strategy",
+    title: "Re-architecting onboarding for a fintech platform",
+    body: "Combined behavioural research with a systems audit; rebuilt onboarding around three jobs the user actually showed up to do.",
+    outcome: "Activation rate improved on the first redesigned cohort.",
+  },
+];

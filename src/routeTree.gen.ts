@@ -12,12 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as PortfolioDocumentsRouteImport } from './routes/portfolio.documents'
 import { Route as PortfolioImagesRouteImport } from './routes/portfolio.images'
-import { Route as ProfileIndexRouteImport } from './routes/profile.index'
-import { Route as ProfileDocumentsRouteImport } from './routes/profile.documents'
-import { Route as ProfilePicturesRouteImport } from './routes/profile.pictures'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -32,6 +30,11 @@ const AboutRoute = AboutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -49,55 +52,34 @@ const PortfolioImagesRoute = PortfolioImagesRouteImport.update({
   path: '/portfolio/images',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProfileIndexRoute = ProfileIndexRouteImport.update({
-  id: '/profile/',
-  path: '/profile/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileDocumentsRoute = ProfileDocumentsRouteImport.update({
-  id: '/profile/documents',
-  path: '/profile/documents',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfilePicturesRoute = ProfilePicturesRouteImport.update({
-  id: '/profile/pictures',
-  path: '/profile/pictures',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/portfolio/documents': typeof PortfolioDocumentsRoute
   '/portfolio/images': typeof PortfolioImagesRoute
-  '/profile/documents': typeof ProfileDocumentsRoute
-  '/profile/pictures': typeof ProfilePicturesRoute
-  '/profile/': typeof ProfileIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/portfolio/documents': typeof PortfolioDocumentsRoute
   '/portfolio/images': typeof PortfolioImagesRoute
-  '/profile/documents': typeof ProfileDocumentsRoute
-  '/profile/pictures': typeof ProfilePicturesRoute
-  '/profile': typeof ProfileIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/portfolio/documents': typeof PortfolioDocumentsRoute
   '/portfolio/images': typeof PortfolioImagesRoute
-  '/profile/documents': typeof ProfileDocumentsRoute
-  '/profile/pictures': typeof ProfilePicturesRoute
-  '/profile/': typeof ProfileIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -105,46 +87,38 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/profile'
     | '/services'
     | '/portfolio/documents'
     | '/portfolio/images'
-    | '/profile/documents'
-    | '/profile/pictures'
-    | '/profile/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/contact'
+    | '/profile'
     | '/services'
     | '/portfolio/documents'
     | '/portfolio/images'
-    | '/profile/documents'
-    | '/profile/pictures'
-    | '/profile'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/contact'
+    | '/profile'
     | '/services'
     | '/portfolio/documents'
     | '/portfolio/images'
-    | '/profile/documents'
-    | '/profile/pictures'
-    | '/profile/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  ProfileRoute: typeof ProfileRoute
   ServicesRoute: typeof ServicesRoute
   PortfolioDocumentsRoute: typeof PortfolioDocumentsRoute
   PortfolioImagesRoute: typeof PortfolioImagesRoute
-  ProfileDocumentsRoute: typeof ProfileDocumentsRoute
-  ProfilePicturesRoute: typeof ProfilePicturesRoute
-  ProfileIndexRoute: typeof ProfileIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -170,6 +144,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -191,27 +172,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortfolioImagesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/profile/': {
-      id: '/profile/'
-      path: '/profile'
-      fullPath: '/profile/'
-      preLoaderRoute: typeof ProfileIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile/documents': {
-      id: '/profile/documents'
-      path: '/profile/documents'
-      fullPath: '/profile/documents'
-      preLoaderRoute: typeof ProfileDocumentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile/pictures': {
-      id: '/profile/pictures'
-      path: '/profile/pictures'
-      fullPath: '/profile/pictures'
-      preLoaderRoute: typeof ProfilePicturesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -219,12 +179,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  ProfileRoute: ProfileRoute,
   ServicesRoute: ServicesRoute,
   PortfolioDocumentsRoute: PortfolioDocumentsRoute,
   PortfolioImagesRoute: PortfolioImagesRoute,
-  ProfileDocumentsRoute: ProfileDocumentsRoute,
-  ProfilePicturesRoute: ProfilePicturesRoute,
-  ProfileIndexRoute: ProfileIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

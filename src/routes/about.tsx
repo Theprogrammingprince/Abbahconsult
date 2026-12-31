@@ -1,18 +1,161 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { Brain, Compass, Network, Target, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () =>
-    buildPageHead({
-      title: "About — Abbah Consulting",
-      description:
-        "Founded in August 2025. Meet the three founders behind Abbah Consulting — combining economics, UX design, and systems engineering for Nigerian MSMEs.",
-      path: "/about",
-    }),
+  head: () => ({
+    meta: [
+      { title: "About — Abbah Consulting" },
+      {
+        name: "description",
+        content:
+          "Founded August 2025. Meet the team behind Abbah Consulting — economics, UX, and systems engineering working as one strategic brain.",
+      },
+      { property: "og:title", content: "About Abbah Consulting" },
+      {
+        property: "og:description",
+        content:
+          "Three founders. Three disciplines. One firm built for Nigerian MSMEs and startups.",
+      },
+    ],
+  }),
   component: AboutPage,
 });
+
+function AboutPage() {
+  return (
+    <>
+      {/* HERO */}
+      <section className="relative bg-hero">
+        <div className="absolute inset-0 grid-lines opacity-60 pointer-events-none" />
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-10 pt-24 pb-20 lg:pt-32">
+          <div className="text-xs uppercase tracking-widest text-gold">About us</div>
+          <h1 className="mt-3 font-display text-5xl lg:text-7xl max-w-4xl text-balance">
+            A consulting firm built the way our clients wish consulting firms were built.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+            Founded in August 2025, Abbah Consulting exists because Nigerian founders deserve advisory partners
+            who actually understand their world — not slide-deck tourists.
+          </p>
+        </div>
+      </section>
+
+      {/* ORIGIN */}
+      <section className="mx-auto max-w-7xl px-6 lg:px-10 py-24">
+        <div className="grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-4">
+            <div className="text-xs uppercase tracking-widest text-gold">The origin</div>
+            <h2 className="mt-3 font-display text-3xl lg:text-4xl">Why we exist.</h2>
+          </div>
+          <div className="lg:col-span-8 space-y-5 text-lg text-muted-foreground text-pretty">
+            <p>
+              Walk into most consulting engagements in Nigeria and you'll meet someone who has read the playbook,
+              but never had to run a business under load-shedding, FX shocks, and customers who pay in tranches.
+            </p>
+            <p>
+              We started Abbah Consulting because we kept seeing the same gap: ambitious operators with real businesses,
+              and advisors handing them generic frameworks built for someone else's market.
+            </p>
+            <p className="text-foreground">
+              We built a firm that thinks first, talks second, and stays in the room until the strategy actually works.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* TEAM */}
+      <section className="border-y border-border/60 bg-card/30">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-24">
+          <div className="text-xs uppercase tracking-widest text-gold">The team</div>
+          <h2 className="mt-3 font-display text-3xl lg:text-5xl max-w-3xl text-balance">
+            Three founders. Three disciplines. One way of thinking.
+          </h2>
+
+          <div className="mt-14 grid md:grid-cols-3 gap-6">
+            {team.map((m, i) => (
+              <motion.article
+                key={m.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: i * 0.08 }}
+                className="rounded-2xl border border-border/60 bg-background/40 p-7 flex flex-col"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="h-12 w-12 rounded-xl bg-teal-gradient text-secondary-foreground grid place-items-center font-display text-lg">
+                    {m.initials}
+                  </div>
+                  <div>
+                    <div className="font-display text-lg leading-tight">{m.name}</div>
+                    <div className="text-xs uppercase tracking-widest text-muted-foreground mt-0.5">
+                      {m.role}
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-5 text-sm font-medium text-foreground">{m.value}</p>
+                <div className="mt-4 space-y-3 text-sm text-muted-foreground text-pretty">
+                  {m.bio.map((p, j) => (
+                    <p key={j}>{p}</p>
+                  ))}
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* STRATEGIC ORIENTATION */}
+      <section className="mx-auto max-w-7xl px-6 lg:px-10 py-28">
+        <div className="text-xs uppercase tracking-widest text-gold">Our strategic orientation</div>
+        <h2 className="mt-3 font-display text-3xl lg:text-5xl max-w-3xl text-balance">
+          The four principles every engagement is built on.
+        </h2>
+
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {orientation.map((o, i) => (
+            <motion.div
+              key={o.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="rounded-2xl border border-border/60 bg-card/50 p-7 hover:border-gold/40 transition-colors"
+            >
+              <div className="h-11 w-11 rounded-xl bg-gold-gradient text-primary-foreground grid place-items-center shadow-gold">
+                <o.icon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-5 font-display text-xl">{o.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground text-pretty">{o.body}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="mx-auto max-w-7xl px-6 lg:px-10 pb-28">
+        <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-card/60 p-10 lg:p-14 shadow-elevated">
+          <div className="absolute inset-0 bg-hero opacity-80 pointer-events-none" />
+          <div className="relative flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
+            <div>
+              <h3 className="font-display text-2xl lg:text-4xl text-balance">
+                Want to put us to work on your problem?
+              </h3>
+              <p className="mt-3 text-muted-foreground max-w-xl">
+                Tell us what you're trying to do — and what's getting in the way.
+              </p>
+            </div>
+            <Button asChild size="lg" className="bg-gold-gradient text-primary-foreground shadow-gold hover:opacity-90">
+              <Link to="/contact">
+                Book a consultation <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
 
 const team = [
   {
@@ -50,146 +193,25 @@ const team = [
   },
 ];
 
-const principles = [
+const orientation = [
   {
-    number: "01",
+    icon: Brain,
     title: "Intelligence-first",
     body: "Every recommendation is grounded in evidence, research, and structured analysis.",
   },
   {
-    number: "02",
+    icon: Compass,
     title: "Strategy-oriented",
     body: "We build clear paths from current reality to defined business outcomes.",
   },
   {
-    number: "03",
+    icon: Network,
     title: "Systems-aware",
     body: "We design for the operational realities of running a business in your market.",
   },
   {
-    number: "04",
+    icon: Target,
     title: "Built for complex decisions",
-    body: "High-stakes, high-ambiguity environments are where our multi-disciplinary approach matters most.",
+    body: "High-stakes, high-ambiguity environments are exactly where we work best.",
   },
 ];
-
-function AboutPage() {
-  return (
-    <>
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 pb-14 pt-14 sm:px-6 sm:pb-20 sm:pt-20 lg:px-10 lg:pt-24">
-          <p className="eyebrow text-gold">About Abbah Consulting</p>
-          <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.4rem,5vw,4.25rem)] font-medium leading-[1.05] text-ink text-balance">
-            Built the way our clients wish consulting firms were built.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
-            Founded in August 2025, Abbah Consulting exists because Nigerian founders deserve
-            advisory partners who understand their operating reality — not slide-deck tourists.
-          </p>
-        </div>
-      </section>
-
-      {/* ORIGIN */}
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-10">
-          <div className="lg:col-span-4">
-            <p className="eyebrow text-gold">The origin</p>
-            <h2 className="mt-3 font-display text-3xl text-ink">Why we exist.</h2>
-          </div>
-          <div className="max-w-[65ch] space-y-5 text-lg leading-relaxed text-ink-soft lg:col-span-8">
-            <p>
-              Walk into most consulting engagements in Nigeria and you will meet someone who has
-              read the playbook, but never had to run a business under power constraints, FX shocks,
-              and customers who pay in tranches.
-            </p>
-            <p>
-              We started Abbah Consulting because we kept seeing the same gap: ambitious operators
-              with real businesses, and advisors handing them generic frameworks built for someone
-              else's market.
-            </p>
-            <p className="font-display text-xl italic text-teal">
-              We think first, talk second, and stay close to the work until the strategy holds up.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* FOUNDERS */}
-      <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-          <div className="max-w-3xl">
-            <p className="eyebrow text-gold">The team</p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl text-ink text-balance">
-              Three founders. Three disciplines. One way of thinking.
-            </h2>
-          </div>
-
-          <div className="mt-12 grid gap-px border border-border-strong bg-border-strong lg:grid-cols-3">
-            {team.map((m) => (
-              <article key={m.name} className="flex flex-col bg-card p-7 sm:p-8">
-                <div className="flex items-center gap-4 border-b border-border pb-5">
-                  <div
-                    aria-hidden="true"
-                    className="grid h-12 w-12 shrink-0 place-items-center bg-navy text-sm font-medium tracking-wider text-paper font-mono-num"
-                  >
-                    {m.initials}
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-2xl font-medium leading-tight text-ink">
-                      {m.name}
-                    </h3>
-                    <p className="eyebrow mt-1 text-teal">{m.role}</p>
-                  </div>
-                </div>
-                <p className="mt-5 font-display text-lg italic leading-snug text-ink">{m.value}</p>
-                <div className="mt-4 space-y-3 text-sm leading-relaxed text-ink-muted">
-                  {m.bio.map((p, idx) => (
-                    <p key={idx}>{p}</p>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRINCIPLES */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-          <p className="eyebrow text-gold">Strategic orientation</p>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl sm:text-4xl text-ink text-balance">
-            Four principles every engagement is built on.
-          </h2>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {principles.map((p) => (
-              <div key={p.number} className="border-t-2 border-ink pt-5">
-                <span className="font-mono-num text-xs text-gold">{p.number}</span>
-                <h3 className="mt-3 font-display text-2xl font-medium text-ink">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{p.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:px-10">
-        <div className="flex flex-col justify-between gap-8 border-t-2 border-teal pt-10 lg:flex-row lg:items-end">
-          <div>
-            <h2 className="font-display text-3xl sm:text-4xl text-ink text-balance">
-              Want to put us to work on your problem?
-            </h2>
-            <p className="mt-3 max-w-xl text-base text-ink-muted">
-              Tell us what you are trying to do — and what is getting in the way.
-            </p>
-          </div>
-          <Button asChild size="lg">
-            <Link to="/contact">
-              Send a brief <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
-      </section>
-    </>
-  );
-}

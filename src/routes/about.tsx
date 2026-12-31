@@ -66,40 +66,60 @@ function AboutPage() {
 
       {/* TEAM */}
       <section className="border-y border-border/60 bg-card/30">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 py-24">
+        <div className="mx-auto max-w-[1050px] px-6 lg:px-10 py-24">
           <div className="text-xs uppercase tracking-widest text-gold">The team</div>
           <h2 className="mt-3 font-display text-3xl lg:text-5xl max-w-3xl text-balance">
-            Three founders. Three disciplines. One way of thinking.
+            Three disciplines, one team
           </h2>
 
-          <div className="mt-14 grid md:grid-cols-3 gap-6">
-            {team.map((m, i) => (
-              <motion.article
+          <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch max-w-[1008px] mx-auto">
+            {team.map((m) => (
+              <article
                 key={m.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: i * 0.08 }}
-                className="rounded-2xl border border-border/60 bg-background/40 p-7 flex flex-col"
+                className="team-card relative h-[620px] rounded-2xl border border-border/60 bg-background/40 overflow-hidden flex flex-col"
               >
-                <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-xl bg-teal-gradient text-secondary-foreground grid place-items-center font-display text-lg">
+                {m.image ? (
+                  <div className="team-photo-container w-full max-w-[280px] lg:max-w-[320px] aspect-square mx-auto overflow-hidden">
+                    <img
+                      src={m.image}
+                      alt={m.name}
+                      className="team-photo w-full h-full object-cover object-top"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full max-w-[280px] lg:max-w-[320px] aspect-square mx-auto bg-teal-gradient text-secondary-foreground grid place-items-center font-display text-6xl">
                     {m.initials}
                   </div>
-                  <div>
-                    <div className="font-display text-lg leading-tight">{m.name}</div>
-                    <div className="text-xs uppercase tracking-widest text-muted-foreground mt-0.5">
-                      {m.role}
-                    </div>
+                )}
+                <div className="p-7 pb-20 flex flex-col flex-1">
+                  <div className="font-display text-xl leading-tight">{m.name}</div>
+                  <div className="text-xs uppercase tracking-widest text-foreground/70 mt-1">
+                    {m.role}
                   </div>
+                  <p className="mt-5 text-sm font-medium text-foreground/90">{m.value}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {m.expertise.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-xs text-foreground/85"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <details className="team-bio-toggle group">
+                    <summary className="team-bio-summary cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-medium text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 rounded-sm">
+                      <span className="group-open:hidden">Read bio</span>
+                      <span className="hidden group-open:inline">Close bio</span>
+                    </summary>
+                    <div className="team-bio-content space-y-3 text-sm leading-relaxed text-foreground/85 text-pretty">
+                      {m.bio.map((p, j) => (
+                        <p key={j}>{p}</p>
+                      ))}
+                    </div>
+                  </details>
                 </div>
-                <p className="mt-5 text-sm font-medium text-foreground">{m.value}</p>
-                <div className="mt-4 space-y-3 text-sm text-muted-foreground text-pretty">
-                  {m.bio.map((p, j) => (
-                    <p key={j}>{p}</p>
-                  ))}
-                </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>
@@ -161,8 +181,10 @@ const team = [
   {
     name: "Abbah Mohammed",
     initials: "AM",
+    image: "/team/abbah.jpg",
     role: "Founder · Data Analyst & Investment Manager",
     value: "Brings clarity and commercial conviction to high-stakes decisions.",
+    expertise: ["Data analyst", "Investment management", "Applied analytics"],
     bio: [
       "A data analyst and investment manager focused on intelligence-led decision-making, financial strategy, and applied analytics.",
       "His work centres on structuring data into actionable intelligence that supports investment decisions, risk assessment, and long-term strategic planning.",
@@ -172,8 +194,10 @@ const team = [
   {
     name: "Valiant Obaloluwa",
     initials: "VO",
+    image: "/team/valiant.jpg",
     role: "Co-Founder · UI/UX Designer",
     value: "Turns complex information into experiences clients can actually use.",
+    expertise: ["UI/UX designer", "Design thinking", "Product strategy"],
     bio: [
       "A UI/UX designer specialising in clear, intuitive, and intelligence-driven digital interfaces.",
       "He focuses on how users interact with data, systems, and platforms, ensuring complex information is translated into accessible, usable, decision-oriented experiences.",
@@ -185,6 +209,7 @@ const team = [
     initials: "UI",
     role: "Co-Founder · Aeronautic Engineer",
     value: "Engineers reliable systems out of messy operational realities.",
+    expertise: ["Aeronautic engineer", "Systems thinking", "Operational analysis"],
     bio: [
       "An aeronautic engineer with a strong focus on systems thinking, operational analysis, and technical strategy.",
       "He brings engineering discipline, reliability modelling, and process optimisation into complex problem environments.",

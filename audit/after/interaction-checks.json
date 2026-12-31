@@ -1,0 +1,256 @@
+{
+  "overflowChecks": [
+    {
+      "width": 360,
+      "route": "/",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "brokenImgs": []
+    },
+    {
+      "width": 360,
+      "route": "/services",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "brokenImgs": []
+    },
+    {
+      "width": 360,
+      "route": "/about",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "brokenImgs": []
+    },
+    {
+      "width": 360,
+      "route": "/profile",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "brokenImgs": []
+    },
+    {
+      "width": 360,
+      "route": "/contact",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "brokenImgs": []
+    },
+    {
+      "width": 360,
+      "route": "/portfolio/documents",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "brokenImgs": []
+    },
+    {
+      "width": 360,
+      "route": "/portfolio/images",
+      "overflow": false,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "brokenImgs": []
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "overflow": false,
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "brokenImgs": []
+    },
+    {
+      "width": 768,
+      "route": "/services",
+      "overflow": false,
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "brokenImgs": []
+    },
+    {
+      "width": 768,
+      "route": "/about",
+      "overflow": false,
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "brokenImgs": []
+    },
+    {
+      "width": 768,
+      "route": "/profile",
+      "overflow": false,
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "brokenImgs": []
+    },
+    {
+      "width": 768,
+      "route": "/contact",
+      "overflow": false,
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "brokenImgs": []
+    },
+    {
+      "width": 768,
+      "route": "/portfolio/documents",
+      "overflow": false,
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "brokenImgs": []
+    },
+    {
+      "width": 768,
+      "route": "/portfolio/images",
+      "overflow": false,
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "brokenImgs": []
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "overflow": false,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "brokenImgs": []
+    },
+    {
+      "width": 1440,
+      "route": "/services",
+      "overflow": false,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "brokenImgs": []
+    },
+    {
+      "width": 1440,
+      "route": "/about",
+      "overflow": false,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "brokenImgs": []
+    },
+    {
+      "width": 1440,
+      "route": "/profile",
+      "overflow": false,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "brokenImgs": []
+    },
+    {
+      "width": 1440,
+      "route": "/contact",
+      "overflow": false,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "brokenImgs": []
+    },
+    {
+      "width": 1440,
+      "route": "/portfolio/documents",
+      "overflow": false,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "brokenImgs": []
+    },
+    {
+      "width": 1440,
+      "route": "/portfolio/images",
+      "overflow": false,
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "brokenImgs": []
+    }
+  ],
+  "linkChecks": [
+    {
+      "href": "/",
+      "status": 200
+    },
+    {
+      "href": "/about",
+      "status": 200
+    },
+    {
+      "href": "/contact",
+      "status": 200
+    },
+    {
+      "href": "/portfolio/documents",
+      "status": 200
+    },
+    {
+      "href": "/portfolio/images",
+      "status": 200
+    },
+    {
+      "href": "/profile",
+      "status": 200
+    },
+    {
+      "href": "/services",
+      "status": 200
+    }
+  ],
+  "formChecks": [
+    {
+      "width": 360,
+      "emptyAlerts": [
+        "Please enter your name.",
+        "Enter a valid email address.",
+        "Tell us a little more — at least a couple of sentences."
+      ],
+      "wordText": "17 / 1000 words",
+      "toastShown": true,
+      "resetOk": true
+    },
+    {
+      "width": 768,
+      "emptyAlerts": [
+        "Please enter your name.",
+        "Enter a valid email address.",
+        "Tell us a little more — at least a couple of sentences."
+      ],
+      "wordText": "17 / 1000 words",
+      "toastShown": true,
+      "resetOk": true
+    },
+    {
+      "width": 1440,
+      "emptyAlerts": [
+        "Please enter your name.",
+        "Enter a valid email address.",
+        "Tell us a little more — at least a couple of sentences."
+      ],
+      "wordText": "17 / 1000 words",
+      "toastShown": true,
+      "resetOk": true
+    }
+  ],
+  "desktopDropdown": {
+    "ok": true,
+    "items": [
+      "/portfolio/documents",
+      "/portfolio/images"
+    ]
+  },
+  "mobileMenu": {
+    "ok": true,
+    "links": [
+      "/",
+      "/services",
+      "/about",
+      "/profile",
+      "/portfolio/documents",
+      "/portfolio/images",
+      "/contact"
+    ]
+  }
+}

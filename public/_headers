@@ -1,0 +1,5 @@
+/profile/documents/*
+  X-Robots-Tag: noindex, nofollow
+
+/profile/pictures/*
+  X-Robots-Tag: noindex, nofollow

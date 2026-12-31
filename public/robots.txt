@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Raw PDF/image previews under /profile/documents/* and /profile/pictures/*
+# carry X-Robots-Tag: noindex, nofollow via _headers (kept crawlable so
+# search engines can read the noindex directive).
+
+# Once the production domain is live, uncomment and replace with your domain:
+# Sitemap: https://YOUR-DOMAIN-HERE/sitemap.xml

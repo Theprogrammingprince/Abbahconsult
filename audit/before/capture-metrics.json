@@ -1,0 +1,254 @@
+[
+  {
+    "filename": "home-desktop.png",
+    "route": "/",
+    "viewport": "desktop",
+    "height": 4217,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "title": "Abbah Consulting — Your business has potential. We build the proof.",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "services-desktop.png",
+    "route": "/services",
+    "viewport": "desktop",
+    "height": 2988,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "title": "Services — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "about-desktop.png",
+    "route": "/about",
+    "viewport": "desktop",
+    "height": 3376,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "title": "About — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "profile-desktop.png",
+    "route": "/profile",
+    "viewport": "desktop",
+    "height": 2347,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "title": "Profile — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "contact-desktop.png",
+    "route": "/contact",
+    "viewport": "desktop",
+    "height": 1588,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "title": "Contact — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "portfolio-documents-desktop.png",
+    "route": "/portfolio/documents",
+    "viewport": "desktop",
+    "height": 1819,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "title": "Document Portfolio — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "portfolio-images-desktop.png",
+    "route": "/portfolio/images",
+    "viewport": "desktop",
+    "height": 1926,
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "title": "Image Portfolio — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "home-mobile.png",
+    "route": "/",
+    "viewport": "mobile",
+    "height": 7450,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "title": "Abbah Consulting — Your business has potential. We build the proof.",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "services-mobile.png",
+    "route": "/services",
+    "viewport": "mobile",
+    "height": 4990,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "title": "Services — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "about-mobile.png",
+    "route": "/about",
+    "viewport": "mobile",
+    "height": 5647,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "title": "About — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "profile-mobile.png",
+    "route": "/profile",
+    "viewport": "mobile",
+    "height": 3688,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "title": "Profile — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "contact-mobile.png",
+    "route": "/contact",
+    "viewport": "mobile",
+    "height": 2596,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "title": "Contact — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "portfolio-documents-mobile.png",
+    "route": "/portfolio/documents",
+    "viewport": "mobile",
+    "height": 2504,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "title": "Document Portfolio — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  },
+  {
+    "filename": "portfolio-images-mobile.png",
+    "route": "/portfolio/images",
+    "viewport": "mobile",
+    "height": 3620,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "title": "Image Portfolio — Abbah Consulting",
+    "h1Font": "Fraunces, Georgia, serif",
+    "bodyFont": "Inter, system-ui, sans-serif",
+    "fontsLoaded": [],
+    "fontsFailed": [
+      "Fraunces:400",
+      "Fraunces:600",
+      "Inter:400",
+      "Inter:500"
+    ]
+  }
+]
